@@ -1,0 +1,49 @@
+# Acções completamente proibidas — Jarvis recusa sem pedir confirmação.
+# Acções de risco elevado mas permitidas com confirmação estão em settings.py.
+
+filesystem:
+  # Pastas do sistema que nunca podem ser modificadas ou apagadas
+  protected_paths:
+    - "C:\\Windows"
+    - "C:\\Windows\\System32"
+    - "C:\\Program Files"
+    - "C:\\Program Files (x86)"
+    - "C:\\Users\\Marcelo\\.ssh"
+    - "C:\\Users\\Marcelo\\.aws"
+    - "C:\\Users\\Marcelo\\.env"
+
+  # Extensões que nunca podem ser apagadas directamente
+  protected_extensions:
+    - ".sys"
+    - ".dll"
+    - ".exe"   # apagar permitido só com confirmação explícita e caminho completo
+
+commands:
+  # Comandos de shell completamente proibidos
+  forbidden_patterns:
+    - "format "          # formatar disco
+    - "del /s /q C:\\"   # apagar raiz do sistema
+    - "rd /s /q C:\\"
+    - "rm -rf /"
+    - "shutdown /r /t 0" # reinício imediato sem aviso
+    - "net user * /delete"  # apagar contas de utilizador
+    - "reg delete HKLM"  # apagar chaves de registo críticas
+    - "bcdedit"          # modificar boot
+    - "diskpart"         # gestão de partições
+
+network:
+  # Jarvis nunca faz upload de ficheiros locais para serviços externos
+  forbidden_actions:
+    - upload_local_files_to_web
+    - exfiltrate_credentials
+    - send_email_without_preview  # o utilizador tem de ver o conteúdo antes
+
+process:
+  # Processos que nunca podem ser terminados (kill)
+  protected_processes:
+    - "System"
+    - "csrss.exe"
+    - "lsass.exe"
+    - "winlogon.exe"
+    - "services.exe"
+    - "smss.exe"
